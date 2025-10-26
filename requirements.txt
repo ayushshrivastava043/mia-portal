@@ -1,0 +1,9 @@
+# Mia's Portal - Python Dependencies
+# Core Flask and Web Framework
+Flask==3.0.0
+flask-cors==4.0.0
+Werkzeug==3.0.1
+
+# Utilities
+requests==2.31.0
+

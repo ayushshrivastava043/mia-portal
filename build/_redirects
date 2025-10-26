@@ -1,0 +1,6 @@
+# API redirects
+/api/* /server/:splat 200
+/workflow_diagrams_api/* /workflow_diagrams_api/:splat 200
+
+# SPA redirects
+/* /index.html 200

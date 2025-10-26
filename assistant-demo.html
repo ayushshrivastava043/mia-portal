@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Digital Assistant Demo - Ayush's AI Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="assets/css/digital-assistant.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Albert Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .demo-header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+        
+        .demo-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .demo-header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .demo-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .demo-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .demo-nav a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .feature-card h3 {
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .feature-card p {
+            color: #718096;
+            line-height: 1.6;
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-header">
+        <h1>🤖 Digital Assistant Demo</h1>
+        <p>Complete Personal Assistant with Daily Planning & Appointment Management</p>
+        
+        <div class="demo-nav">
+            <a href="index.html">← Back to Portfolio</a>
+            <a href="#features">Features</a>
+            <a href="#demo">Try Demo</a>
+        </div>
+    </div>
+    
+    <div class="feature-grid" id="features">
+        <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Daily Planner</h3>
+            <p>Automatically generates your daily schedule based on time of day and priorities. Smart task management with completion tracking.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">📞</div>
+            <h3>Appointment Manager</h3>
+            <p>Schedule, manage, and track all your appointments. Automatic reminders and client contact management.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">⏰</div>
+            <h3>Smart Reminders</h3>
+            <p>Intelligent notification system that reminds you of upcoming appointments and task deadlines.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Progress Tracking</h3>
+            <p>Track your daily progress, completed tasks, and appointment history. Visual calendar view for better planning.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">👥</div>
+            <h3>Contact Management</h3>
+            <p>Automatically stores client information from appointments. Easy access to contact details and history.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">💾</div>
+            <h3>Data Persistence</h3>
+            <p>All your data is automatically saved locally. No internet required - works completely offline.</p>
+        </div>
+    </div>
+    
+    <!-- Digital Assistant Container -->
+    <div id="assistantContainer" class="digital-assistant-container"></div>
+    
+    <script src="assets/js/digital-assistant.js"></script>
+    
+    <script>
+        // Demo instructions
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                if (window.digitalAssistant) {
+                    console.log("🎉 Digital Assistant is ready!");
+                    console.log("Try these features:");
+                    console.log("1. Click 'Generate Today's Plan' to see your daily schedule");
+                    console.log("2. Click 'Schedule Appointment' to add a meeting");
+                    console.log("3. Click 'View Calendar' to see the monthly view");
+                    console.log("4. Complete tasks by clicking the ✓ button");
+                    console.log("5. Edit or delete tasks and appointments as needed");
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!-- AI Bot Training Section -->
+<div style="
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 40px 20px; 
+    background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
+    border-radius: 20px;
+    margin-top: 60px;
+    margin-bottom: 60px;
+">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h2 style="color: #00ffee; font-size: 42px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 3px;">
+            🤖 AI Bot Model Training
+        </h2>
+        <p style="color: #b0b0b0; font-size: 18px; max-width: 700px; margin: 0 auto;">
+            Help train Mia's AI assistant by providing your background information. 
+            This data will improve the bot's responses and make it more helpful.
+        </p>
+    </div>
+
+    <div id="trainingFormContainer" style="background: rgba(0, 0, 0, 0.5); border-radius: 15px; padding: 30px;">
+        <!-- Progress Indicator -->
+        <div id="progressBar" style="margin-bottom: 30px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span style="color: #00ffee; font-weight: bold;">Progress</span>
+                <span id="progressText" style="color: #00ffee;">0/5 Sections</span>
+            </div>
+            <div style="background: rgba(0, 255, 238, 0.1); height: 6px; border-radius: 3px; overflow: hidden;">
+                <div id="progressFill" style="background: linear-gradient(90deg, #00ffee, #00a0a0); height: 100%; width: 0%; transition: width 0.5s ease;"></div>
+            </div>
+        </div>
+
+        <!-- Multi-Step Form -->
+        <form id="miaTrainingForm" onsubmit="handleFormSubmit(event)">
+            <!-- Step 1: Basic Information -->
+            <div class="form-step" id="step1" style="display: block;">
+                <h3 style="color: #00ffee; font-size: 24px; margin-bottom: 20px;">📝 Basic Information</h3>
+                
+                <div style="display: grid; gap: 20px;">
+                    <div>
+                        <label style="display: block; color: #b0b0b0; margin-bottom: 8px; font-weight: 500;">Full Name</label>
+                        <input type="text" name="name" required style="
+                            width: 100%;
+                            padding: 12px 15px;
+                            background: rgba(0, 255, 238, 0.05);
+                            border: 2px solid rgba(0, 255, 238, 0.3);
+                            border-radius: 8px;
+                            color: #fff;
+                            font-size: 16px;
+                        ">
+                    </div>
+
+                    <div>
+                        <label style="display: block; color: #b0b0b0; margin-bottom: 8px; font-weight: 500;">Profession/Title</label>
+                        <input type="text" name="profession" required style="
+                            width: 100%;
+                            padding: 12px 15px;
+                            background: rgba(0, 255, 238, 0.05);
+                            border: 2px solid rgba(0, 255, 238, 0.3);
+                            border-radius: 8px;
+                            color: #fff;
+                            font-size: 16px;
+                        ">
+                    </div>
+
+                    <div>
+                        <label style="display: block; color: #b0b0b0; margin-bottom: 8px; font-weight: 500;">Location</label>
+                        <input type="text" name="location" placeholder="City, Country" style="
+                            width: 100%;
+                            padding: 12px 15px;
+                            background: rgba(0, 255, 238, 0.05);
+                            border: 2px solid rgba(0, 255, 238, 0.3);
+                            border-radius: 8px;
+                            color: #fff;
+                            font-size: 16px;
+                        ">
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; display: flex; justify-content: flex-end;">
+                    <button type="button" onclick="goToNextStep()" style="
+                        background: linear-gradient(135deg, #00ffee, #00a0a0);
+                        color: #000;
+                        border: none;
+                        padding: 12px 35px;
+                        border-radius: 8px;
+                        font-weight: bold;
+                        font-size: 16px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                    ">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Education & Background -->
+            <div class="form-step" id="step2" style="display: none;">
+                <h3 style="color: #00ffee; font-size: 24px; margin-bottom: 20px;">🎓 Education & Background</h3>
+                
+                <div style="display: grid; gap: 20px;">
+                    <div>
+                        <label style="display: block; color: #b0b0b0; margin-bottom: 8px; font-weight: 500;">Education</label>
+                        <textarea name="education" rows="3" placeholder="e.g., B.Sc. in Computer Science, University Name" style="
+                            width: 100%;
+                            padding: 12px 15px;
+                            background: rgba(0, 255, 238, 0.05);
+                            border: 2px solid rgba(0, 255, 238, 0.3);
+                            border-radius: 8px;
+                            color: #fff;
+                            font-size: 16px;
+                            resize: vertical;
+                        "></textarea>
+                    </div>
+
+                    <div>
+                        <label style="display: block; color: #b0b0b0; margin-bottom: 8px; font-weight: 500;">Bio</label>
+                        <textarea name="bio" rows="4" placeholder="Tell us about yourself..." required style="
+                            width: 100%;
+                            padding: 12px 15px;
+                            background: rgba(0, 255, 238, 0.05);
+                            border: 2px solid rgba(0, 255, 238, 0.3);
+                            border-radius: 8px;
+                            color: #fff;
+                            font-size: 16px;
+                            resize: vertical;
+                        "></textarea>
+                    </div>
+
+                    <div>
+                        <label style="display: block; color: #b0b0b0; margin-bottom: 8px; font-weight: 500;">Interests (comma separated)</label>
+                        <input type="text" name="interests" placeholder="e.g., AI/ML, Data Science, Technology" style="
+                            width: 100%;
+                            padding: 12px 15px;
+                            background: rgba(0, 255, 238, 0.05);
+                            border: 2px solid rgba(0, 255, 238, 0.3);
+                            border-radius: 8px;
+                            color: #fff;
+                            font-size: 16px;
+                        ">
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+                    <button type="button" onclick="goToPreviousStep()" style="
+                        background: transparent;
+                        color: #00ffee;
+                        border: 2px solid #00ffee;
+                        padding: 12px 35px;
+                        border-radius: 8px;
+                        font-weight: bold;
+                        font-size: 16px;
+                        cursor: pointer;
+                    ">← Previous</button>
+                    <button type="button" onclick="goToNextStep()" style="
+                        background: linear-gradient(135deg, #00ffee, #00a0a0);
+                        color: #000;
+                        border: none;
+                        padding: 12px 35px;
+                        border-radius: 8px;
+                        font-weight: bold;
+                        font-size: 16px;
+                        cursor: pointer;
+                    ">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Skills -->
+            <div class="form-step" id="step3" style="display: none;">
+                <h3 style="color: #00ffee; font-size: 24px; margin-bottom: 20px;">💼 Skills & Expertise</h3>
+                
+                <div style="display: grid; gap: 20px;">
+                    <div>
+                        <label style="display: block; color: #b0b0b0; margin-bottom: 8px; font-weight: 500;">Technical Skills</label>
+                        <textarea name="skills" rows="5" placeholder="e.g., Python, Machine Learning, Data Science" required style="
+                            width: 100%;
+                            padding: 12px 15px;
+                            background: rgba(0, 255, 238, 0.05);
+                            border: 2px solid rgba(0, 255, 238, 0.3);
+                            border-radius: 8px;
+                            color: #fff;
+                            font-size: 16px;
+                            resize: vertical;
+                        "></textarea>
+                        <small style="color: #888; font-size: 13px;">List your main skills, one per line or comma-separated</small>
+                    </div>
+
+                    <div>
+                        <label style="display: block; color: #b0b0b0; margin-bottom: 8px; font-weight: 500;">Areas of Expertise</label>
+                        <textarea name="expertise" rows="3" placeholder="e.g., Deep Learning, Neural Networks, NLP" style="
+                            width: 100%;
+                            padding: 12px 15px;
+                            background: rgba(0, 255, 238, 0.05);
+                            border: 2px solid rgba(0, 255, 238, 0.3);
+                            border-radius: 8px;
+                            color: #fff;
+                            font-size: 16px;
+                            resize: vertical;
+                        "></textarea>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+                    <button type="button" onclick="goToPreviousStep()" style="
+                        background: transparent;
+                        color: #00ffee;
+                        border: 2px solid #00ffee;
+                        padding: 12px 35px;
+                        border-radius: 8px;
+                        font-weight: bold;
+                        font-size: 16px;
+                        cursor: pointer;
+                    ">← Previous</button>
+                    <button type="button" onclick="goToNextStep()" style="
+                        background: linear-gradient(135deg, #00ffee, #00a0a0);
+                        color: #000;
+                        border: none;
+                        padding: 12px 35px;
+                        border-radius: 8px;
+                        font-weight: bold;
+                        font-size: 16px;
+                        cursor: pointer;
+                    ">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Projects -->
+            <div class="form-step" id="step4" style="display: none;">
+                <h3 style="color: #00ffee; font-size: 24px; margin-bottom: 20px;">🚀 Projects & Work</h3>
+                
+                <div style="display: grid; gap: 20px;">
+                    <div>
+                        <label style="display: block; color: #b0b0b0; margin-bottom: 8px; font-weight: 500;">Recent Projects</label>
+                        <textarea name="projects" rows="6" placeholder="Project Name - Description&#10;Project Name - Description" required style="
+                            width: 100%;
+                            padding: 12px 15px;
+                            background: rgba(0, 255, 238, 0.05);
+                            border: 2px solid rgba(0, 255, 238, 0.3);
+                            border-radius: 8px;
+                            color: #fff;
+                            font-size: 16px;
+                            resize: vertical;
+                        "></textarea>
+                        <small style="color: #888; font-size: 13px;">Format: Project Name - Description (one per line)</small>
+                    </div>
+
+                    <div>
+                        <label style="display: block; color: #b0b0b0; margin-bottom: 8px; font-weight: 500;">Experience</label>
+                        <textarea name="experience" rows="5" placeholder="Role at Company&#10;Role at Company" style="
+                            width: 100%;
+                            padding: 12px 15px;
+                            background: rgba(0, 255, 238, 0.05);
+                            border: 2px solid rgba(0, 255, 238, 0.3);
+                            border-radius: 8px;
+                            color: #fff;
+                            font-size: 16px;
+                            resize: vertical;
+                        "></textarea>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+                    <button type="button" onclick="goToPreviousStep()" style="
+                        background: transparent;
+                        color: #00ffee;
+                        border: 2px solid #00ffee;
+                        padding: 12px 35px;
+                        border-radius: 8px;
+                        font-weight: bold;
+                        font-size: 16px;
+                        cursor: pointer;
+                    ">← Previous</button>
+                    <button type="button" onclick="goToNextStep()" style="
+                        background: linear-gradient(135deg, #00ffee, #00a0a0);
+                        color: #000;
+                        border: none;
+                        padding: 12px 35px;
+                        border-radius: 8px;
+                        font-weight: bold;
+                        font-size: 16px;
+                        cursor: pointer;
+                    ">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Submit -->
+            <div class="form-step" id="step5" style="display: none;">
+                <h3 style="color: #00ffee; font-size: 24px; margin-bottom: 20px;">✅ Review & Submit</h3>
+                
+                <div id="reviewSummary" style="background: rgba(0, 0, 0, 0.3); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <p style="color: #b0b0b0; margin: 5px 0;">Please review your information before submitting.</p>
+                </div>
+
+                <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+                    <button type="button" onclick="goToPreviousStep()" style="
+                        background: transparent;
+                        color: #00ffee;
+                        border: 2px solid #00ffee;
+                        padding: 12px 35px;
+                        border-radius: 8px;
+                        font-weight: bold;
+                        font-size: 16px;
+                        cursor: pointer;
+                    ">← Previous</button>
+                    <button type="submit" style="
+                        background: linear-gradient(135deg, #00ffee, #00a0a0);
+                        color: #000;
+                        border: none;
+                        padding: 12px 35px;
+                        border-radius: 8px;
+                        font-weight: bold;
+                        font-size: 16px;
+                        cursor: pointer;
+                    ">✅ Submit to Train Bot</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Success/Error Messages -->
+        <div id="submitMessage" style="display: none; margin-top: 20px; padding: 15px; border-radius: 8px; text-align: center;">
+        </div>
+    </div>
+</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 5;
+
+function goToNextStep() {
+    if (currentStep < totalSteps) {
+        document.getElementById(`step${currentStep}`).style.display = 'none';
+        currentStep++;
+        document.getElementById(`step${currentStep}`).style.display = 'block';
+        updateProgressBar();
+    }
+}
+
+function goToPreviousStep() {
+    if (currentStep > 1) {
+        document.getElementById(`step${currentStep}`).style.display = 'none';
+        currentStep--;
+        document.getElementById(`step${currentStep}`).style.display = 'block';
+        updateProgressBar();
+    }
+}
+
+function updateProgressBar() {
+    const percentage = (currentStep / totalSteps) * 100;
+    document.getElementById('progressFill').style.width = percentage + '%';
+    document.getElementById('progressText').textContent = `${currentStep}/${totalSteps} Sections`;
+}
+
+async function handleFormSubmit(event) {
+    event.preventDefault();
+    
+    const form = document.getElementById('miaTrainingForm');
+    const formData = new FormData(form);
+    const data = {};
+    
+    // Convert FormData to object
+    for (let [key, value] of formData.entries()) {
+        data[key] = value;
+    }
+    
+    // Parse skills and interests
+    if (data.skills) {
+        data.skills = data.skills.split(/[,\n]/).map(s => s.trim()).filter(s => s);
+    }
+    if (data.interests) {
+        data.interests = data.interests.split(',').map(i => i.trim()).filter(i => i);
+    }
+    if (data.projects) {
+        data.projects = data.projects.split('\n').filter(p => p.trim());
+    }
+    if (data.experience) {
+        data.experience = data.experience.split('\n').filter(e => e.trim());
+    }
+    
+    const submitButton = event.target.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    submitButton.textContent = '⏳ Training...';
+    
+    try {
+        const response = await fetch('http://localhost:7001/api/train', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        const messageDiv = document.getElementById('submitMessage');
+        messageDiv.style.display = 'block';
+        
+        if (response.ok) {
+            messageDiv.style.background = 'rgba(0, 255, 238, 0.1)';
+            messageDiv.style.border = '2px solid #00ffee';
+            messageDiv.innerHTML = `
+                <h4 style="color: #00ffee; margin-bottom: 10px;">✅ Training Successful!</h4>
+                <p style="color: #b0b0b0; margin: 0;">Mia's AI assistant has been updated with your information. The bot can now provide better responses!</p>
+            `;
+            
+            // Reset form
+            form.reset();
+            currentStep = 1;
+            document.getElementById('step1').style.display = 'block';
+            for (let i = 2; i <= totalSteps; i++) {
+                document.getElementById(`step${i}`).style.display = 'none';
+            }
+            updateProgressBar();
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        } else {
+            messageDiv.style.background = 'rgba(255, 68, 68, 0.1)';
+            messageDiv.style.border = '2px solid #ff4444';
+            messageDiv.innerHTML = `
+                <h4 style="color: #ff4444; margin-bottom: 10px;">❌ Error</h4>
+                <p style="color: #b0b0b0; margin: 0;">${result.message || 'Failed to train bot'}</p>
+            `;
+        }
+    } catch (error) {
+        const messageDiv = document.getElementById('submitMessage');
+        messageDiv.style.display = 'block';
+        messageDiv.style.background = 'rgba(255, 68, 68, 0.1)';
+        messageDiv.style.border = '2px solid #ff4444';
+        messageDiv.innerHTML = `
+            <h4 style="color: #ff4444; margin-bottom: 10px;">❌ Network Error</h4>
+            <p style="color: #b0b0b0; margin: 0;">Could not connect to the training server. Please check if the AI server is running.</p>
+        `;
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = '✅ Submit to Train Bot';
+    }
+}
+</script>
+
